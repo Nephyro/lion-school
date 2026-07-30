@@ -1,22 +1,35 @@
 'use strict'
 
-import { criarHearder } from "./components/header.js"
+import { criarHeader } from "./components/header.js"
 import { criarFooter } from "./components/footer.js"
-import { criarHome } from "./pages/home.js"
+import { criarHome, ativarEventosHome } from "./pages/home.js"
+
 
 async function iniciar() {
-    
-    criarHearder()
+
+    criarHeader()
 
     document.body.insertAdjacentHTML(
         "beforeend",
-        await criarHome()
+        `
+        <main id="app"></main>
+        `
     )
 
     document.body.insertAdjacentHTML(
         "beforeend",
         criarFooter()
     )
+
+    const app = document.querySelector("#app")
+
+    app.insertAdjacentHTML(
+        "beforeend",
+        await criarHome()
+    )
+
+    ativarEventosHome()
 }
+
 
 iniciar()

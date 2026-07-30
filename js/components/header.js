@@ -1,6 +1,8 @@
 'use strict'
 
-export function criarHearder() {
+import { voltar } from "../router.js";
+
+export function criarHeader() {
     document.body.insertAdjacentHTML("afterbegin", `
     <header class="flex justify-between bg-[var(--primary)] text-white h-30 px-24">
         <div class="flex gap-6 items-center">
@@ -11,12 +13,12 @@ export function criarHearder() {
         </div>
         <button id="btnVoltar" class="flex gap-3 items-center cursor-pointer">
             <img src="./img/voltar.svg" alt="voltar">
-            <p class="text-4xl font-medium">Sair</p>
+            <p class="text-4xl font-medium">Voltar</p>
         </button>
     </header>
     `);
 
-    document.getElementById("btnVoltar").addEventListener('click', () => {
-        history.back();
+    document.getElementById("btnVoltar").addEventListener("click", () => {
+        voltar()
     });
 }

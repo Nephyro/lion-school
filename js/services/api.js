@@ -16,3 +16,8 @@ export async function getAluno(id) {
     const response = await fetch(`${URL}/alunos/${id}`)
     return await response.json()
 }
+
+export async function getCurso(id) {
+    const response = await fetch(`${URL}/cursos/${id}`)
+    return await response.json()
+}
